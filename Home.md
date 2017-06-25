@@ -79,12 +79,20 @@ The `UserManager` constructor requires a settings object as a parameter. The set
 * metadataService: Returns an object used to access the metadata configuration of the OIDC provider.
 
 ### Events
-* userLoaded: Raised when a user session has been established (or re-established).
-* userUnloaded: Raised when a user session has been terminated.
-* accessTokenExpiring: Raised prior to the access token expiring.
-* accessTokenExpired: Raised after the access token has expired.
-* silentRenewError: Raised when the automatic silent renew has failed.
-* userSignedOut [1.1.0]: Raised when the user's signin status at the OP has changed.
+* addUserLoaded: Raised when a user session has been established (or re-established).
+* addUserUnloaded: Raised when a user session has been terminated.
+* addAccessTokenExpiring: Raised prior to the access token expiring.
+* addAccessTokenExpired: Raised after the access token has expired.
+* addSilentRenewError: Raised when the automatic silent renew has failed.
+* addUserSignedOut [1.1.0]: Raised when the user's signin status at the OP has changed.
+
+Example of adding/removing events :
+```
+const mgr = new UserManager({});
+const myCallback = () => console.log('log from callback');
+mgr.events.addUserLoaded(myCallback);
+mgr.events.removeUserLoaded(myCallback);
+```
 
 ## User
 
